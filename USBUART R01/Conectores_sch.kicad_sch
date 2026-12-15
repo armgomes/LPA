@@ -1,0 +1,935 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "864e41bf-506b-4266-98dd-76135bbb536e")
+	(paper "A4")
+	(title_block
+		(date "25-08-2026")
+		(rev "R01")
+		(comment 1 "Conversor USB - UART")
+		(comment 2 "Prof. Arnaldo Gomes")
+		(comment 3 "NA")
+		(comment 4 "NA")
+		(comment 5 "Conectores")
+		(comment 6 "USBUART R01")
+	)
+	(lib_symbols
+		(symbol "USBUART R01:Header_9x1"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "CN"
+				(at -8.12 12.7 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "Header_9x1"
+				(at -7.62 -15.24 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+					(hide yes)
+				)
+			)
+			(property "Footprint" "USBUART R01:61300911121"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Connector Header Through Hole 9 position 0.100\" (2.54mm)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Ref_Fab" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "PN_Fab" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Ref_For" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "PN_For" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Header_9x1_0_0"
+				(rectangle
+					(start -7.62 12.7)
+					(end -2.54 -12.7)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Header_9x1_1_0"
+				(pin passive line
+					(at -12.7 10.16 0)
+					(length 5.08)
+					(name "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 7.62 0)
+					(length 5.08)
+					(name "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 5.08 0)
+					(length 5.08)
+					(name "3"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 2.54 0)
+					(length 5.08)
+					(name "4"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 0 0)
+					(length 5.08)
+					(name "5"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -2.54 0)
+					(length 5.08)
+					(name "6"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -5.08 0)
+					(length 5.08)
+					(name "7"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -7.62 0)
+					(length 5.08)
+					(name "8"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -10.16 0)
+					(length 5.08)
+					(name "9"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "Nota\nNa PCB (bottom) a tensão de 5v recebe o Silkscreen VCC."
+		(exclude_from_sim no)
+		(at 177.292 94.742 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0a3a25c4-d203-40d7-adbe-d35da112fa5c")
+	)
+	(wire
+		(pts
+			(xy 166.37 101.6) (xy 160.02 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "041f2c1d-9a84-4819-9fef-b16668c5a3e8")
+	)
+	(wire
+		(pts
+			(xy 166.37 93.98) (xy 160.02 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ca9f6c3-69aa-422a-8fed-53d4f0687e9e")
+	)
+	(wire
+		(pts
+			(xy 114.3 96.52) (xy 120.65 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26d7cb99-ce01-41f6-a992-68f09245c874")
+	)
+	(wire
+		(pts
+			(xy 114.3 86.36) (xy 120.65 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4758e235-0172-435b-9ad7-4713b314b39b")
+	)
+	(wire
+		(pts
+			(xy 114.3 88.9) (xy 120.65 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49e814ab-91cd-49fe-aadb-d8a51cc89771")
+	)
+	(wire
+		(pts
+			(xy 114.3 83.82) (xy 120.65 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4db93b2a-4771-4f46-bdf7-f1e4f1d34b85")
+	)
+	(wire
+		(pts
+			(xy 114.3 91.44) (xy 120.65 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e983d63-6d7d-4dcd-9ab7-832f149e2ea8")
+	)
+	(wire
+		(pts
+			(xy 166.37 91.44) (xy 160.02 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60ae7654-0d5d-4e3e-bf7a-f75c6917b7ff")
+	)
+	(wire
+		(pts
+			(xy 166.37 83.82) (xy 160.02 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7df84fdf-06a2-4cd2-bbd2-0eeda2989108")
+	)
+	(wire
+		(pts
+			(xy 114.3 93.98) (xy 120.65 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a52f69f-4c88-4825-87b7-7017d2b17a12")
+	)
+	(wire
+		(pts
+			(xy 114.3 101.6) (xy 120.65 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91115b3d-f6c6-4c9b-863f-b16ab0158e45")
+	)
+	(wire
+		(pts
+			(xy 114.3 81.28) (xy 120.65 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93b2a57b-6d3c-42c8-9882-ae54de0237ee")
+	)
+	(wire
+		(pts
+			(xy 166.37 81.28) (xy 160.02 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ca233b7-4b3c-41c2-97dd-ccc989a24973")
+	)
+	(wire
+		(pts
+			(xy 166.37 96.52) (xy 160.02 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a256620e-ea43-4643-a3e4-390f67d10b3b")
+	)
+	(wire
+		(pts
+			(xy 166.37 99.06) (xy 160.02 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa52c642-6131-46a9-bd5b-e1c459ef1386")
+	)
+	(wire
+		(pts
+			(xy 166.37 86.36) (xy 160.02 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0a94813-bc86-44f4-bef6-8bc00dd5c695")
+	)
+	(wire
+		(pts
+			(xy 166.37 88.9) (xy 160.02 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca2653c8-5e11-4eff-b80a-287f929e929b")
+	)
+	(wire
+		(pts
+			(xy 114.3 99.06) (xy 120.65 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "def7199b-d0b7-4b9c-8526-b828ad7b5632")
+	)
+	(hierarchical_label "TXDEN"
+		(shape input)
+		(at 166.37 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0a02c388-e26e-4760-9d4b-5148f0139926")
+	)
+	(hierarchical_label "TXLED"
+		(shape output)
+		(at 166.37 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "10fe22a3-e21c-479e-987c-3da07d663eec")
+	)
+	(hierarchical_label "RTS"
+		(shape output)
+		(at 114.3 96.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1b7b3ee0-851b-41eb-88e6-537454fdfbda")
+	)
+	(hierarchical_label "RI"
+		(shape input)
+		(at 114.3 88.9 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "249686f6-b637-4e3f-8eef-8a2b4e701aa5")
+	)
+	(hierarchical_label "RXLED"
+		(shape output)
+		(at 166.37 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2ad62590-0ec3-4a12-af95-529798452b26")
+	)
+	(hierarchical_label "RXD"
+		(shape input)
+		(at 114.3 91.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "33e80232-8ce4-4976-8fc5-c5dc53fae64a")
+	)
+	(hierarchical_label "GND"
+		(shape passive)
+		(at 114.3 86.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "37287a11-0638-44e6-9ab7-2018bcadbe16")
+	)
+	(hierarchical_label "DSR"
+		(shape input)
+		(at 114.3 83.82 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4f82b334-36b5-4d65-b00d-e2c1c8a62689")
+	)
+	(hierarchical_label "5v"
+		(shape passive)
+		(at 166.37 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8185d288-276b-4d67-b167-7846345e2ba4")
+	)
+	(hierarchical_label "DCD"
+		(shape input)
+		(at 114.3 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8d0d9784-efdc-4aa3-a36a-1ed129b76999")
+	)
+	(hierarchical_label "3.3v"
+		(shape passive)
+		(at 166.37 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "99467616-7728-4cfb-8e3e-ab393a4547ad")
+	)
+	(hierarchical_label "VCCIO"
+		(shape passive)
+		(at 114.3 93.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a56cf09f-573b-4528-91c7-19981c7df312")
+	)
+	(hierarchical_label "CTS"
+		(shape input)
+		(at 166.37 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ae70606e-15c9-476c-9510-bc6e93ac5d58")
+	)
+	(hierarchical_label "PWREN"
+		(shape input)
+		(at 166.37 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "aef2caa0-6196-4700-af1f-62ee363cb82a")
+	)
+	(hierarchical_label "DTR"
+		(shape output)
+		(at 114.3 99.06 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c943d06a-db5a-414f-828e-430b80a539a6")
+	)
+	(hierarchical_label "GND"
+		(shape passive)
+		(at 166.37 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "dc347cfa-2fa3-4142-a83b-ff69610a5f1e")
+	)
+	(hierarchical_label "TXD"
+		(shape output)
+		(at 114.3 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e5c26448-c059-4c6b-91b6-672945900b9c")
+	)
+	(hierarchical_label "SLEEP"
+		(shape input)
+		(at 166.37 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f778bc07-7b9d-4380-82a3-dfe21ce1fc7d")
+	)
+	(symbol
+		(lib_id "USBUART R01:Header_9x1")
+		(at 133.35 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5eefc869-ab9a-41ef-a345-d77ef91af047")
+		(property "Reference" "CN1"
+			(at 132.08 91.4399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Header_9x1"
+			(at 125.73 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "USBUART R01:61300911121"
+			(at 133.35 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 133.35 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Connector Header Through Hole 9 position 0.100\" (2.54mm)"
+			(at 133.35 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Ref_Fab" "Würth Elektronik"
+			(at 133.35 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PN_Fab" "61300911121"
+			(at 133.35 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Ref_For" "Digikey"
+			(at 133.35 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PN_For" "732-5322-ND"
+			(at 133.35 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "6"
+			(uuid "4fdae59b-a19c-45ba-9416-f7c0f8658e4f")
+		)
+		(pin "7"
+			(uuid "e636dc3d-1c7a-48bc-9235-6b6ad11fda90")
+		)
+		(pin "8"
+			(uuid "286f6f73-a7bf-4d2c-85b5-beca72572bfa")
+		)
+		(pin "2"
+			(uuid "7dda4a22-0477-40b3-82ef-8b742b001ecc")
+		)
+		(pin "3"
+			(uuid "0e403c32-df9f-4ed7-b695-dbf9fa781ef5")
+		)
+		(pin "4"
+			(uuid "07e29b0f-5649-49ee-8729-abc2d9abba9c")
+		)
+		(pin "5"
+			(uuid "95cae332-d8ef-45b8-9dfe-e8636c15d4c5")
+		)
+		(pin "1"
+			(uuid "aa178c9a-472f-4aed-9ddb-4147beb5934c")
+		)
+		(pin "9"
+			(uuid "8e43f098-dbaa-4719-9ed8-ecc7c15c35ec")
+		)
+		(instances
+			(project "USBUART R01"
+				(path "/00c27fae-b37c-4aad-9907-b788932ae4d9/5130ad98-6a4f-4cea-a640-96fb2f97592c"
+					(reference "CN1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "USBUART R01:Header_9x1")
+		(at 147.32 91.44 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e187a675-b226-4681-b598-53c7668d5f6c")
+		(property "Reference" "CN2"
+			(at 148.59 91.4399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Header_9x1"
+			(at 154.94 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "USBUART R01:61300911121"
+			(at 147.32 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Connector Header Through Hole 9 position 0.100\" (2.54mm)"
+			(at 147.32 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Ref_Fab" "Würth Elektronik"
+			(at 147.32 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PN_Fab" "61300911121"
+			(at 147.32 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Ref_For" "Digikey"
+			(at 147.32 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PN_For" "732-5322-ND"
+			(at 147.32 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a9d3e157-4a31-42ef-935c-1fa4e15d85b7")
+		)
+		(pin "7"
+			(uuid "8db8e5ca-511d-4166-9311-a6a4c86fbb13")
+		)
+		(pin "3"
+			(uuid "77019fa1-1c02-4058-b8a8-231de0a68e58")
+		)
+		(pin "5"
+			(uuid "c17583f5-034b-4570-999a-bf82cfd97216")
+		)
+		(pin "4"
+			(uuid "f50745cc-b708-49e8-bd5b-525882fa207e")
+		)
+		(pin "8"
+			(uuid "f9c28ecd-9d0a-49b9-b473-f282c703cf10")
+		)
+		(pin "2"
+			(uuid "f635ddec-ec88-4c2f-9ed5-00256f4566f7")
+		)
+		(pin "9"
+			(uuid "9a9aafad-4946-4479-bb39-0d7557ea453c")
+		)
+		(pin "6"
+			(uuid "917b66c9-8fcd-48da-b1bf-62dd2eda8c4d")
+		)
+		(instances
+			(project "USBUART R01"
+				(path "/00c27fae-b37c-4aad-9907-b788932ae4d9/5130ad98-6a4f-4cea-a640-96fb2f97592c"
+					(reference "CN2")
+					(unit 1)
+				)
+			)
+		)
+	)
+)
