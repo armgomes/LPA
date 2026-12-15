@@ -2,16 +2,16 @@
 
 Repositório de materiais didáticos da disciplina LPA.
 
-## Projetos disponíveis
+## Download do projeto
 
-- [USBUART R01](./USBUART%20R01/)
+[⬇ Baixar USBUART R01 (.zip)](./USBUART%20R01.zip?raw=1)
 
-## Orientações
+## Como utilizar
 
-Selecione a pasta do projeto desejado para acessar
-os arquivos disponibilizados.
-
-Os projetos devem ser abertos no mínimo no KiCad 9.
+1. Baixe o arquivo ZIP.
+2. Extraia todos os arquivos.
+3. Abra o arquivo `USBUART R01.kicad_pro` no KiCad.
+4. Preserve a estrutura de pastas do projeto.
 
 ## Professor
 
