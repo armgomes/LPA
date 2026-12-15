@@ -5,6 +5,7 @@ Repositório de materiais didáticos da disciplina LPA.
 ## Download do projeto
 
 [⬇ Baixar USBUART R01 (.zip)](./USBUART%20R01.zip?raw=1)
+- [USBUART R01](./USBUART%20R01/)
 
 ## Como utilizar
 
