@@ -14,7 +14,7 @@ Disponibilizar os arquivos de partida do projeto GENIUS para desenvolvimento pel
 
 ## Download
 
-[⬇ Baixar GENIUS V01 R01 (.zip)](./GENIUS%V01%20R01.zip?raw=1)
+[⬇ Baixar GENIUS V01 R01 (.zip)](./GENIUS%20V01%20R01.zip?raw=1)
 
 ## Orientações
 
