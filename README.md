@@ -12,6 +12,7 @@ Os materiais são disponibilizados para estudo, reprodução e adaptação em at
 
 ### Arquivos de partida para desenvolvimento
 
+- [⬇ GRADADOR R01 (.zip)](https://github.com/armgomes/LPA/blob/main/GRADADOR%20R01/GRADADOR%20R01.zip?raw=1)
 - [⬇ KEYBOARD R01 (.zip)](https://github.com/armgomes/LPA/blob/main/KEYBOARD%20R01/KEYBOARD%20R01.zip?raw=1)
 - [⬇ KEYBOARD V01 R02 (.zip)](https://github.com/armgomes/LPA/blob/main/KEYBOARD%20V01%20R02/KEYBOARD%20V01%20R02.zip?raw=1)
 
