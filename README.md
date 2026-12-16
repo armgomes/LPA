@@ -4,32 +4,23 @@ Repositório de projetos e materiais didáticos da disciplina Laboratório de Pr
 
 Os materiais são disponibilizados para estudo, reprodução e adaptação em atividades educacionais e de pesquisa, conforme as condições de licença de cada arquivo.
 
-## Projetos disponíveis
+## Projetos
 
-### USBUART R01
+### Projetos completos de referência da apostila
 
-Projeto de circuito eletrônico desenvolvido no KiCad, disponibilizado integralmente como referência prática da apostila.
+- [⬇ USBUART R01 (.zip)](https://github.com/armgomes/LPA/blob/main/USBUART%20R01/USBUART%20R01.zip?raw=1)
 
-O projeto permite estudar o esquemático, o posicionamento dos componentes, o roteamento da PCB e a visualização 3D.
+### Arquivos de partida para desenvolvimento
 
-[⬇ Baixar USBUART R01 (.zip)](https://github.com/armgomes/LPA/blob/main/USBUART%20R01/USBUART%20R01.zip?raw=1)
-
-### KEYBOARD R01
-
-Projeto de circuito eletrônico destinado ao desenvolvimento pelos discentes no KiCad.
-
-O arquivo disponibilizado contém os materiais de partida organizados nas pastas do projeto.
-
-O desenvolvimento do esquemático e da PCB deverá ser realizado pelo discente, seguindo os procedimentos apresentados na apostila.
-
-[⬇ Baixar KEYBOARD R01 (.zip)](https://github.com/armgomes/LPA/blob/main/KEYBOARD%20R01/KEYBOARD%20R01.zip?raw=1)
+- [⬇ KEYBOARD R01 (.zip)](https://github.com/armgomes/LPA/blob/main/KEYBOARD%20R01/KEYBOARD%20R01.zip?raw=1)
+- [⬇ KEYBOARD V01 R02 (.zip)](https://github.com/armgomes/LPA/blob/main/KEYBOARD%20V01%20R02/KEYBOARD%20V01%20R02.zip?raw=1)
 
 ## Como utilizar
 
 1. Baixe o arquivo ZIP do projeto desejado.
-2. Extraia todos os arquivos, preservando a estrutura de pastas.
-3. Consulte a documentação disponível no projeto.
-4. Utilize o KiCad 9 ou superior para estudar o projeto de referência ou desenvolver seu próprio projeto a partir dos materiais disponibilizados.
+2. Extraia os arquivos, preservando a estrutura de pastas.
+3. Consulte a documentação do projeto.
+4. Utilize o KiCad 9 ou superior para estudar o projeto de referência ou desenvolver o esquemático e a PCB.
 
 ## Autoria e direitos
 
@@ -40,7 +31,3 @@ Para os projetos de titularidade institucional, consulte o aviso institucional e
 Consulte [LICENSE.md](LICENSE.md).
 
 Bibliotecas, modelos 3D e demais materiais de terceiros permanecem sujeitos às respectivas licenças.
-
-Para uso comercial de tecnologias de titularidade institucional, consulte a CIE da Universidade.
-
-Arnaldo Gomes
