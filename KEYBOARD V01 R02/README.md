@@ -14,7 +14,7 @@ Disponibilizar os arquivos de partida do projeto KEYBOARD para desenvolvimento p
 
 ## Download
 
-[⬇ Baixar KEYBOARD V01 R02 (.zip)](./KEYBOARD%20V01%20R2.zip?raw=1)
+[⬇ Baixar KEYBOARD V01 R02 (.zip)](./KEYBOARD%20V01%20R02.zip?raw=1)
 
 ## Orientações
 
