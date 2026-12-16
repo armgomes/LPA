@@ -14,7 +14,7 @@ Disponibilizar os arquivos de partida do projeto KEYBOARD para desenvolvimento p
 
 ## Download
 
-[⬇ Baixar GRADADOR R01 (.zip)](./GRADADOR%20R1.zip?raw=1)
+[⬇ Baixar GRADADOR R01 (.zip)](./GRADADOR%20R01.zip?raw=1)
 
 ## Orientações
 
