@@ -33,8 +33,6 @@ O desenvolvimento do esquemático e da PCB deverá ser realizado pelo discente, 
 
 ## Autoria e direitos
 
-Arnaldo de Matos Gomes.
-
 Os textos originais de minha autoria neste repositório são disponibilizados sob a licença CC BY-NC-SA 4.0.
 
 Para os projetos de titularidade institucional, consulte o aviso institucional e as condições indicadas na documentação de cada projeto.
