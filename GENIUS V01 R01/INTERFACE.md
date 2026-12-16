@@ -2,21 +2,22 @@
 
 ## Objetivo
 
-Disponibilizar o executável de monitoramento do Jogo Genius.
-
-## Conteúdo 
-
-- `Genius.txt`
+Disponibilizar a interface de monitoramento do Jogo Genius,
+desenvolvida para as atividades didáticas da disciplina LPA.
 
 ## Download
 
-[⬇ Baixar INTERFACE(.zip)](./INTERFACE.zip?raw=1)
+[⬇ Baixar INTERFACE.zip](https://github.com/armgomes/LPA/releases/download/Genius-V01-R01/INTERFACE.zip)
 
 ## Orientações
 
-1. Extraia o arquivo ZIP.
-2. Renomear o arquivo Genius.txt para Genius.exe
-   
+1. Baixe o arquivo ZIP.
+2. Extraia os arquivos;
+3. Renomear o arquivo Genius.txt para Genius.exe
+4. Execute o arquivo Genius.exe.
+5. Conecte o hardware do Jogo Genius à porta USB do computador.
+6. Selecione a porta serial na interface.
+
 ## Autoria e licença
 
 Prof. Arnaldo Gomes.
