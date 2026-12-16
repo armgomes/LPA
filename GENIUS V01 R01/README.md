@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Disponibilizar os arquivos de partida do projeto KEYBOARD para desenvolvimento pelos discentes da disciplina LPA.
+Disponibilizar os arquivos de partida do projeto GENIUS para desenvolvimento pelos discentes da disciplina LPA.
 
 ## Conteúdo básico
 
