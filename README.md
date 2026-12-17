@@ -6,7 +6,7 @@ Os materiais são disponibilizados para estudo, reprodução e adaptação em at
 
 ## Projetos
 
-### Projetos completos de referência da apostila
+### Projeto completo de referência da apostila
 
 - [⬇ USBUART R01 (.zip)](https://github.com/armgomes/LPA/blob/main/USBUART%20R01/USBUART%20R01.zip?raw=1)
 
