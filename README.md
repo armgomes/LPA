@@ -1,4 +1,4 @@
-# LPA – Laboratório
+# Laboratório de Práticas Aplicadas (LPA)
 
 Repositório de projetos e materiais didáticos da disciplina Laboratório de Práticas Aplicadas (LPA).
 
