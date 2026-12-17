@@ -1,4 +1,4 @@
-# Laboratório de Práticas Aplicadas (LPA)
+# LPA - UFCIMG
 
 Repositório de projetos e materiais didáticos da disciplina Laboratório de Práticas Aplicadas (LPA).
 
