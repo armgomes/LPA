@@ -10,7 +10,7 @@ Licença completa: https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 O aviso abaixo segue a orientação da CIE.
 
-© 2026 UFCIMG. Autor: Prof. Arnaldo de Matos Gomes. Licenciado para uso não comercial nos termos da licença CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). Uso comercial mediante autorização da Universidade (contato: CIE, [E-MAIL OFICIAL]).
+© 2026 UFCIMG. Autor: Prof. Arnaldo de Matos Gomes. Licenciado para uso não comercial nos termos da licença CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). Uso comercial mediante autorização da Universidade.
 
 Este aviso aplica-se aos arquivos de titularidade institucional expressamente identificados como tais.
 
