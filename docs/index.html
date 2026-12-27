@@ -121,6 +121,7 @@
   <script>
     if (!("serial" in navigator)) {
       document.getElementById("gravar").disabled = true;
+      document.getElementById("gravar-piano").disabled = true;
       document.getElementById("aviso").textContent =
         "Este navegador não oferece acesso serial. Abra a página no Chrome no computador.";
     }
