@@ -44,9 +44,13 @@
 
     .campos {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
       margin: 24px 0;
+    }
+
+    .campos > div {
+      min-width: 0;
     }
 
     label {
@@ -100,14 +104,15 @@
       color: #9b2525;
     }
 
-    .arquivo {
+    .resumo {
+      padding: 14px 18px;
+      border-left: 4px solid #006b75;
+      background: #eef6f6;
       overflow-wrap: anywhere;
     }
 
-    .resumo {
-      padding: 14px;
-      border-left: 4px solid #006b75;
-      background: #eef6f6;
+    .resumo p {
+      margin: 8px 0;
     }
 
     details {
@@ -141,6 +146,16 @@
       margin-top: 32px;
       font-size: 13px;
     }
+
+    @media (max-width: 400px) {
+      .campos {
+        grid-template-columns: 1fr;
+      }
+
+      .projeto {
+        padding: 18px;
+      }
+    }
   </style>
 </head>
 
@@ -160,9 +175,11 @@
     </p>
 
     <p class="nota">
-      Identifique a revisão do seu hardware antes de escolher
-      o firmware. No padrão LPA, <strong>V</strong> indica a versão
-      do firmware e <strong>R</strong> indica a revisão do hardware.
+      No nome do arquivo, <strong>V</strong> identifica a versão
+      do firmware e <strong>R</strong> a revisão do hardware.
+      Selecione o arquivo compatível com a revisão do seu hardware.
+      Quando houver mais de uma versão compatível, escolha a maior
+      versão de firmware.
     </p>
 
     <p class="nota">
@@ -198,17 +215,16 @@
 
   <script>
     /*
-     * CATÁLOGO DE FIRMWARES
+     * CATÁLOGO DOS PROJETOS
      *
      * V = versão do firmware.
      * R = revisão do hardware compatível.
      *
-     * Cadastre somente arquivos já enviados à pasta docs.
-     * Mantenha a versão mais recente em primeiro lugar
-     * dentro de cada revisão de hardware.
+     * Cadastre somente arquivos existentes na pasta docs.
+     * O nome deve corresponder exatamente ao arquivo enviado.
      *
-     * Não substitua o conteúdo de uma versão publicada.
-     * Para uma atualização, crie outra versão e outro arquivo.
+     * A primeira opção de cada projeto é selecionada
+     * ao abrir a página.
      */
 
     const projetos = [
@@ -217,17 +233,12 @@
         nome: "Genius",
         placa: "Arduino Nano — ATmega328P",
 
-        hardwares: [
+        firmwares: [
           {
-            revisao: "R01",
-
-            firmwares: [
-              {
-                versao: "V01",
-                arquivo: "GENIUS_V01_R01.hex",
-                descricao: "Firmware de referência para o hardware R01."
-              }
-            ]
+            versao: "V01",
+            hardware: "R01",
+            arquivo: "GENIUS_V01_R01.ino.hex",
+            descricao: "Firmware de referência do Genius."
           }
         ]
       },
@@ -237,17 +248,12 @@
         nome: "Piano",
         placa: "Arduino Nano — ATmega328P",
 
-        hardwares: [
+        firmwares: [
           {
-            revisao: "R02",
-
-            firmwares: [
-              {
-                versao: "V01",
-                arquivo: "KEYBOARD_V01_R02.hex",
-                descricao: "Piano e Caixa de Música para o hardware R02."
-              }
-            ]
+            versao: "V01",
+            hardware: "R02",
+            arquivo: "KEYBOARD_V01_R02.ino.hex",
+            descricao: "Piano e Caixa de Música."
           }
         ]
       }
@@ -258,13 +264,6 @@
 
     const container = document.getElementById("projetos");
     const aviso = document.getElementById("aviso");
-
-    function criarOpcao(valor, texto) {
-      const opcao = document.createElement("option");
-      opcao.value = valor;
-      opcao.textContent = texto;
-      return opcao;
-    }
 
     function atualizarDisponibilidade() {
       const suportaSerial = "serial" in navigator;
@@ -302,23 +301,12 @@
       const secao = document.createElement("section");
       secao.className = "projeto";
 
-      /*
-       * Os dados abaixo são definidos no catálogo desta página,
-       * sem conteúdo recebido de fontes externas.
-       */
       secao.innerHTML = `
         <h2>${projeto.nome}</h2>
 
         <p><strong>Placa:</strong> ${projeto.placa}</p>
 
         <div class="campos">
-          <div>
-            <label for="hardware-${projeto.id}">
-              Revisão do hardware
-            </label>
-            <select id="hardware-${projeto.id}"></select>
-          </div>
-
           <div>
             <label for="firmware-${projeto.id}">
               Versão do firmware
@@ -330,6 +318,7 @@
             <label for="bootloader-${projeto.id}">
               Bootloader
             </label>
+
             <select id="bootloader-${projeto.id}">
               <option value="nanoOldBootloader" selected>
                 Antigo (Old Bootloader)
@@ -342,20 +331,22 @@
         </div>
 
         <div class="resumo" aria-live="polite">
-          <strong>Selecionado:</strong>
-          <span class="selecao"></span>
+          <p>
+            <strong>Firmware:</strong>
+            <span class="versao"></span>
+          </p>
+
+          <p>
+            <strong>Hardware compatível:</strong>
+            <span class="hardware"></span>
+          </p>
 
           <p class="descricao"></p>
-
-          <p class="arquivo">
-            <strong>Arquivo:</strong>
-            <span class="nome-arquivo"></span>
-          </p>
         </div>
 
         <ol class="nota">
-          <li>Confira a revisão indicada na sua placa.</li>
-          <li>Escolha um firmware compatível e o bootloader.</li>
+          <li>Escolha o arquivo compatível com seu hardware.</li>
+          <li>Selecione o bootloader.</li>
           <li>Conecte a placa ao computador por USB.</li>
           <li>Clique em “Gravar ${projeto.nome}” e selecione a porta.</li>
           <li>Mantenha o cabo conectado até a conclusão.</li>
@@ -384,8 +375,8 @@
             <table>
               <thead>
                 <tr>
-                  <th>Hardware</th>
-                  <th>Firmware</th>
+                  <th>Arquivo do firmware</th>
+                  <th>Hardware compatível</th>
                   <th>Descrição</th>
                 </tr>
               </thead>
@@ -396,10 +387,6 @@
       `;
 
       container.appendChild(secao);
-
-      const hardware = secao.querySelector(
-        `#hardware-${projeto.id}`
-      );
 
       const firmware = secao.querySelector(
         `#firmware-${projeto.id}`
@@ -413,73 +400,61 @@
       const progresso = secao.querySelector(".upload-progress");
       const tabela = secao.querySelector("tbody");
 
-      projeto.hardwares.forEach((item) => {
-        hardware.appendChild(
-          criarOpcao(item.revisao, item.revisao)
-        );
+      projeto.firmwares.forEach((item, indice) => {
+        const opcao = document.createElement("option");
+        opcao.value = String(indice);
+        opcao.textContent = item.arquivo;
+        firmware.appendChild(opcao);
 
-        item.firmwares.forEach((versao, indice) => {
-          const linha = document.createElement("tr");
+        const linha = document.createElement("tr");
 
-          [
-            item.revisao,
-            versao.versao +
-              (indice === 0 ? " — Mais recente" : ""),
-            versao.descricao
-          ].forEach((texto) => {
-            const celula = document.createElement("td");
-            celula.textContent = texto;
-            linha.appendChild(celula);
-          });
-
-          tabela.appendChild(linha);
+        [
+          item.arquivo,
+          item.hardware,
+          item.descricao
+        ].forEach((texto) => {
+          const celula = document.createElement("td");
+          celula.textContent = texto;
+          linha.appendChild(celula);
         });
+
+        tabela.appendChild(linha);
       });
 
-      // A primeira revisão cadastrada será exibida inicialmente.
-      hardware.selectedIndex = 0;
+      firmware.selectedIndex = 0;
       bootloader.value = "nanoOldBootloader";
 
-      function obterHardware() {
-        return projeto.hardwares.find(
-          (item) => item.revisao === hardware.value
-        );
-      }
-
       function atualizarSelecao(limparProgresso = true) {
-        const hardwareSelecionado = obterHardware();
+        const indice = Number(firmware.value);
 
-        const versao = hardwareSelecionado?.firmwares.find(
-          (item) => item.arquivo === firmware.value
-        );
+        const item = firmware.selectedIndex >= 0
+          ? projeto.firmwares[indice]
+          : null;
 
         botao.setAttribute("board", bootloader.value);
 
-        if (!versao) {
-          botao.removeAttribute("hex-href");
-          secao.querySelector(".selecao").textContent =
-            "Nenhum firmware disponível.";
-          secao.querySelector(".descricao").textContent = "";
-          secao.querySelector(".nome-arquivo").textContent = "";
-        } else {
-          /*
-           * Cada versão usa um endereço próprio.
-           * O arquivo deve estar na mesma pasta do index.html.
-           */
+        if (item) {
           botao.setAttribute(
             "hex-href",
-            "./" + versao.arquivo
+            "./" + item.arquivo
           );
 
-          secao.querySelector(".selecao").textContent =
-            `${projeto.nome} ${versao.versao} ` +
-            `${hardwareSelecionado.revisao}`;
+          secao.querySelector(".versao").textContent =
+            item.versao;
+
+          secao.querySelector(".hardware").textContent =
+            item.hardware;
 
           secao.querySelector(".descricao").textContent =
-            versao.descricao;
+            item.descricao;
+        } else {
+          botao.removeAttribute("hex-href");
 
-          secao.querySelector(".nome-arquivo").textContent =
-            versao.arquivo;
+          secao.querySelector(".versao").textContent =
+            "Nenhum firmware disponível.";
+
+          secao.querySelector(".hardware").textContent = "";
+          secao.querySelector(".descricao").textContent = "";
         }
 
         if (limparProgresso) {
@@ -488,30 +463,6 @@
 
         atualizarDisponibilidade();
       }
-
-      function atualizarListaFirmware() {
-        firmware.replaceChildren();
-
-        const hardwareSelecionado = obterHardware();
-
-        hardwareSelecionado?.firmwares.forEach((item, indice) => {
-          const texto = item.versao +
-            (indice === 0 ? " — Mais recente" : " — Anterior");
-
-          firmware.appendChild(
-            criarOpcao(item.arquivo, texto)
-          );
-        });
-
-        // Seleciona a versão mais recente do hardware escolhido.
-        firmware.selectedIndex = 0;
-        atualizarSelecao();
-      }
-
-      hardware.addEventListener(
-        "change",
-        atualizarListaFirmware
-      );
 
       firmware.addEventListener("change", () => {
         atualizarSelecao();
@@ -522,14 +473,14 @@
       });
 
       /*
-       * Atualiza os atributos antes de o gravador processar
-       * o clique. Não acrescenta outra rotina de gravação.
+       * Confere a seleção antes de o gravador
+       * processar o clique.
        */
       botao.addEventListener("click", () => {
         atualizarSelecao(false);
       }, { capture: true });
 
-      atualizarListaFirmware();
+      atualizarSelecao();
     }
 
     projetos.forEach(criarProjeto);
@@ -546,10 +497,6 @@
     }
   </script>
 
-  <!--
-    O gravador é carregado depois da criação dos botões.
-    Ele associa seus eventos durante DOMContentLoaded.
-  -->
   <script
     defer
     src="https://github.com/dbuezas/arduino-web-uploader/releases/download/v1.0.0/main.js"
