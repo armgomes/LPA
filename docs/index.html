@@ -85,7 +85,27 @@
 
     <section class="projeto">
       <h2>Piano</h2>
-      <p class="nota">Firmware em preparação.</p>
+      <p><strong>Firmware:</strong> V01 R02</p>
+      <p><strong>Placa:</strong> Arduino Nano — ATmega328P</p>
+      <p><strong>Bootloader:</strong> antigo (Old Bootloader)</p>
+    
+      <ol class="nota">
+        <li>Conecte a placa do Piano ao computador por USB.</li>
+        <li>Clique em “Gravar Piano” e selecione a porta da placa.</li>
+        <li>Mantenha o cabo conectado até a operação terminar.</li>
+      </ol>
+    
+      <p>A gravação substituirá o programa atual da placa.</p>
+    
+      <button
+        id="gravar-piano"
+        arduino-uploader
+        hex-href="./KEYBOARD_V01_R02.ino.hex"
+        board="nanoOldBootloader"
+        verify>
+        Gravar Piano
+        <span class="upload-progress" aria-live="polite"></span>
+      </button>
     </section>
 
     <footer class="nota">
