@@ -6,6 +6,14 @@ Os materiais são disponibilizados para estudo, reprodução e adaptação em at
 
 ## Projetos
 
+## Gravação de firmware
+
+Grave o firmware dos projetos Genius e Piano diretamente pelo navegador, sem instalar a IDE do Arduino.
+
+**[Acessar a Central de Firmware LPA](https://armgomes.github.io/LPA/)**
+
+Utilize o Google Chrome no computador e conecte a placa por um cabo USB de dados.
+
 ### Projeto completo de referência da apostila
 
 - [⬇ USBUART R01 (.zip)](https://github.com/armgomes/LPA/blob/main/USBUART%20R01/USBUART%20R01.zip?raw=1)
