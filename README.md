@@ -8,7 +8,7 @@ Os materiais são disponibilizados para estudo, reprodução e adaptação em at
 
 ## Gravação de firmware
 
-Grave o firmware dos projetos Genius e Piano diretamente pelo navegador, sem instalar a IDE do Arduino.
+Grave o firmware dos projetos diretamente pelo navegador, sem instalar a IDE do Arduino.
 
 **[Acessar a Central de Firmware LPA](https://armgomes.github.io/LPA/?v=5)**
 
