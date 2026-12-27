@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Central de Firmware LPA</title>
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: Arial, sans-serif;
       background: #f3f5f7;
@@ -13,8 +18,16 @@
       margin: 0;
       padding: 32px 20px;
     }
-    main { max-width: 800px; margin: auto; }
-    h1 { margin-bottom: 12px; }
+
+    main {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      margin-bottom: 12px;
+    }
+
     .projeto {
       background: white;
       border: 1px solid #dce2e8;
@@ -22,6 +35,7 @@
       padding: 24px;
       margin-top: 24px;
     }
+
     button {
       background: #006b75;
       color: white;
@@ -31,24 +45,81 @@
       font-size: 16px;
       cursor: pointer;
     }
-    button:disabled { opacity: .6; cursor: default; }
-    .nota { color: #526170; line-height: 1.6; }
-    footer { margin-top: 32px; font-size: 13px; }
+
+    button:hover {
+      background: #00545c;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    select {
+      max-width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border: 1px solid #aebbc5;
+      border-radius: 6px;
+      background: white;
+      color: #203040;
+      font-size: 16px;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #007e89;
+      outline-offset: 3px;
+    }
+
+    .nota {
+      color: #526170;
+      line-height: 1.6;
+    }
+
+    .aviso {
+      color: #9b2525;
+      line-height: 1.6;
+    }
+
+    footer {
+      margin-top: 32px;
+      font-size: 13px;
+    }
   </style>
+
+  <script>
+    function falhaGravador() {
+      window.gravadorFalhou = true;
+
+      document.querySelectorAll("[arduino-uploader]").forEach((botao) => {
+        botao.disabled = true;
+      });
+
+      const aviso = document.getElementById("aviso");
+
+      if (aviso) {
+        aviso.textContent =
+          "Não foi possível carregar o gravador. Verifique a conexão e atualize a página.";
+      }
+    }
+  </script>
 
   <script
     defer
     src="https://github.com/dbuezas/arduino-web-uploader/releases/download/v1.0.0/main.js"
-    onerror="document.getElementById('aviso').textContent =
-      'Não foi possível carregar o gravador. Atualize a página.';
-      document.getElementById('gravar').disabled = true;">
+    onerror="falhaGravador()">
   </script>
 </head>
 
 <body>
   <main>
     <h1>Central de Firmware LPA</h1>
-    <p>Instale o firmware dos projetos didáticos diretamente pelo navegador.</p>
+
+    <p>
+      Instale o firmware dos projetos didáticos diretamente pelo navegador.
+    </p>
 
     <p class="nota">
       Utilize o Google Chrome no computador e um cabo USB de dados.
@@ -56,14 +127,40 @@
       a porta da placa.
     </p>
 
+    <p class="nota">
+      Selecione o bootloader correspondente à sua placa.
+      Se não souber qual possui, tente primeiro Antigo.
+      Caso a gravação falhe por falta de comunicação, tente Atual.
+      Essa seleção não altera o bootloader instalado.
+    </p>
+
+    <p id="aviso" class="aviso" role="status"></p>
+
+    <!-- Projeto Genius -->
     <section class="projeto">
       <h2>Genius</h2>
+
       <p><strong>Firmware:</strong> V01</p>
       <p><strong>Placa:</strong> Arduino Nano — ATmega328P</p>
-      <p><strong>Bootloader:</strong> antigo (Old Bootloader)</p>
+
+      <p>
+        <label for="bootloader-genius">
+          <strong>Bootloader:</strong>
+        </label>
+
+        <select id="bootloader-genius" data-botao="gravar">
+          <option value="nanoOldBootloader" selected>
+            Antigo (Old Bootloader)
+          </option>
+          <option value="nano">
+            Atual
+          </option>
+        </select>
+      </p>
 
       <ol class="nota">
-        <li>Conecte a placa ao computador por USB.</li>
+        <li>Conecte a placa do Genius ao computador por USB.</li>
+        <li>Confira a seleção do bootloader.</li>
         <li>Clique em “Gravar Genius” e selecione a porta da placa.</li>
         <li>Mantenha o cabo conectado até a operação terminar.</li>
       </ol>
@@ -72,6 +169,7 @@
 
       <button
         id="gravar"
+        type="button"
         arduino-uploader
         hex-href="./GENIUS_V01.ino.hex"
         board="nanoOldBootloader"
@@ -79,26 +177,42 @@
         Gravar Genius
         <span class="upload-progress" aria-live="polite"></span>
       </button>
-
-      <p id="aviso" class="nota" role="status"></p>
     </section>
 
+    <!-- Projeto Piano -->
     <section class="projeto">
       <h2>Piano</h2>
+
       <p><strong>Firmware:</strong> V01 R02</p>
       <p><strong>Placa:</strong> Arduino Nano — ATmega328P</p>
-      <p><strong>Bootloader:</strong> antigo (Old Bootloader)</p>
-    
+
+      <p>
+        <label for="bootloader-piano">
+          <strong>Bootloader:</strong>
+        </label>
+
+        <select id="bootloader-piano" data-botao="gravar-piano">
+          <option value="nanoOldBootloader" selected>
+            Antigo (Old Bootloader)
+          </option>
+          <option value="nano">
+            Atual
+          </option>
+        </select>
+      </p>
+
       <ol class="nota">
         <li>Conecte a placa do Piano ao computador por USB.</li>
+        <li>Confira a seleção do bootloader.</li>
         <li>Clique em “Gravar Piano” e selecione a porta da placa.</li>
         <li>Mantenha o cabo conectado até a operação terminar.</li>
       </ol>
-    
+
       <p>A gravação substituirá o programa atual da placa.</p>
-    
+
       <button
         id="gravar-piano"
+        type="button"
         arduino-uploader
         hex-href="./KEYBOARD_V01_R02.ino.hex"
         board="nanoOldBootloader"
@@ -109,7 +223,9 @@
     </section>
 
     <footer class="nota">
-      <a href="https://github.com/armgomes/LPA">Repositório LPA</a>
+      <a href="https://github.com/armgomes/LPA">
+        Repositório LPA
+      </a>
       · Gravador:
       <a href="https://github.com/dbuezas/arduino-web-uploader">
         Arduino Web Uploader
@@ -119,11 +235,41 @@
   </main>
 
   <script>
+    const seletores = document.querySelectorAll("select[data-botao]");
+    const botoes = document.querySelectorAll("[arduino-uploader]");
+    const aviso = document.getElementById("aviso");
+
+    seletores.forEach((seletor) => {
+      const botao = document.getElementById(seletor.dataset.botao);
+
+      // Mantém o bootloader antigo como padrão ao abrir a página.
+      seletor.value = "nanoOldBootloader";
+      botao.setAttribute("board", seletor.value);
+
+      seletor.addEventListener("change", () => {
+        botao.setAttribute("board", seletor.value);
+        botao.querySelector(".upload-progress").textContent = "";
+      });
+
+      // Atualiza a configuração antes do evento do gravador.
+      botao.addEventListener("click", () => {
+        botao.setAttribute("board", seletor.value);
+      }, { capture: true });
+    });
+
     if (!("serial" in navigator)) {
-      document.getElementById("gravar").disabled = true;
-      document.getElementById("gravar-piano").disabled = true;
-      document.getElementById("aviso").textContent =
+      botoes.forEach((botao) => {
+        botao.disabled = true;
+      });
+
+      seletores.forEach((seletor) => {
+        seletor.disabled = true;
+      });
+
+      aviso.textContent =
         "Este navegador não oferece acesso serial. Abra a página no Chrome no computador.";
+    } else if (window.gravadorFalhou) {
+      falhaGravador();
     }
   </script>
 </body>
