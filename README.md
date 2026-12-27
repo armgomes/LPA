@@ -10,7 +10,7 @@ Os materiais são disponibilizados para estudo, reprodução e adaptação em at
 
 Grave o firmware dos projetos diretamente pelo navegador, sem instalar a IDE do Arduino.
 
-**[Acessar a Central de Firmware LPA](https://armgomes.github.io/LPA/?v=6)**
+**[Acessar a Central de Firmware LPA](https://armgomes.github.io/LPA/)**
 
 Utilize o Google Chrome no computador e conecte a placa por um cabo USB de dados.
 
