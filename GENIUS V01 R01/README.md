@@ -23,13 +23,6 @@ Disponibilizar os arquivos de partida do projeto GENIUS para desenvolvimento pel
 3. Consulte os materiais disponibilizados.
 4. Desenvolva o esquemático e a PCB no KiCad.
 
-## Orientações
-
-1. Extraia o arquivo ZIP.
-2. Preserve a estrutura de pastas.
-3. Consulte os materiais disponibilizados.
-4. Desenvolva o esquemático e a PCB no KiCad.
-
 ## Desafios de desenvolvimento
 
 ### 1. Firmware para Arduino
