@@ -4,10 +4,106 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Central de Firmware LPA</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f5f7;
+      color: #203040;
+      margin: 0;
+      padding: 32px 20px;
+    }
+    main { max-width: 800px; margin: auto; }
+    h1 { margin-bottom: 12px; }
+    .projeto {
+      background: white;
+      border: 1px solid #dce2e8;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    button {
+      background: #006b75;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      padding: 14px 22px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: default; }
+    .nota { color: #526170; line-height: 1.6; }
+    footer { margin-top: 32px; font-size: 13px; }
+  </style>
+
+  <script
+    defer
+    src="https://github.com/dbuezas/arduino-web-uploader/releases/download/v1.0.0/main.js"
+    onerror="document.getElementById('aviso').textContent =
+      'Não foi possível carregar o gravador. Atualize a página.';
+      document.getElementById('gravar').disabled = true;">
+  </script>
 </head>
+
 <body>
-  <h1>Central de Firmware LPA</h1>
-  <p>Gravação de firmware dos projetos didáticos da LPA.</p>
-  <p>Em preparação: Genius e Piano.</p>
+  <main>
+    <h1>Central de Firmware LPA</h1>
+    <p>Instale o firmware dos projetos didáticos diretamente pelo navegador.</p>
+
+    <p class="nota">
+      Utilize o Google Chrome no computador e um cabo USB de dados.
+      Feche a IHM, o Monitor Serial e outros programas que utilizem
+      a porta da placa.
+    </p>
+
+    <section class="projeto">
+      <h2>Genius</h2>
+      <p><strong>Firmware:</strong> V01</p>
+      <p><strong>Placa:</strong> Arduino Nano — ATmega328P</p>
+      <p><strong>Bootloader:</strong> antigo (Old Bootloader)</p>
+
+      <ol class="nota">
+        <li>Conecte a placa ao computador por USB.</li>
+        <li>Clique em “Gravar Genius” e selecione a porta da placa.</li>
+        <li>Mantenha o cabo conectado até a operação terminar.</li>
+      </ol>
+
+      <p>A gravação substituirá o programa atual da placa.</p>
+
+      <button
+        id="gravar"
+        arduino-uploader
+        hex-href="./GENIUS_V01.ino.hex"
+        board="nanoOldBootloader"
+        verify>
+        Gravar Genius
+        <span class="upload-progress" aria-live="polite"></span>
+      </button>
+
+      <p id="aviso" class="nota" role="status"></p>
+    </section>
+
+    <section class="projeto">
+      <h2>Piano</h2>
+      <p class="nota">Firmware em preparação.</p>
+    </section>
+
+    <footer class="nota">
+      <a href="https://github.com/armgomes/LPA">Repositório LPA</a>
+      · Gravador:
+      <a href="https://github.com/dbuezas/arduino-web-uploader">
+        Arduino Web Uploader
+      </a>
+      — David Buezas, licença MIT.
+    </footer>
+  </main>
+
+  <script>
+    if (!("serial" in navigator)) {
+      document.getElementById("gravar").disabled = true;
+      document.getElementById("aviso").textContent =
+        "Este navegador não oferece acesso serial. Abra a página no Chrome no computador.";
+    }
+  </script>
 </body>
 </html>
