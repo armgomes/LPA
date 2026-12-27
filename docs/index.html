@@ -12,16 +12,22 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #f3f5f7;
-      color: #203040;
       margin: 0;
       padding: 32px 20px;
+      background: #f3f5f7;
+      color: #203040;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
     }
 
     main {
-      max-width: 800px;
+      max-width: 850px;
       margin: auto;
+    }
+
+    h1,
+    h2 {
+      line-height: 1.25;
     }
 
     h1 {
@@ -29,20 +35,43 @@
     }
 
     .projeto {
-      background: white;
+      margin-top: 24px;
+      padding: 24px;
       border: 1px solid #dce2e8;
       border-radius: 12px;
-      padding: 24px;
-      margin-top: 24px;
+      background: white;
+    }
+
+    .campos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    select {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #aebbc5;
+      border-radius: 6px;
+      background: white;
+      color: #203040;
+      font: inherit;
     }
 
     button {
-      background: #006b75;
-      color: white;
+      padding: 14px 22px;
       border: 0;
       border-radius: 6px;
-      padding: 14px 22px;
-      font-size: 16px;
+      background: #006b75;
+      color: white;
+      font: inherit;
       cursor: pointer;
     }
 
@@ -55,32 +84,57 @@
       cursor: default;
     }
 
-    select {
-      max-width: 100%;
-      margin: 8px 0;
-      padding: 10px;
-      border: 1px solid #aebbc5;
-      border-radius: 6px;
-      background: white;
-      color: #203040;
-      font-size: 16px;
-    }
-
     button:focus-visible,
     select:focus-visible,
-    a:focus-visible {
+    a:focus-visible,
+    summary:focus-visible {
       outline: 3px solid #007e89;
       outline-offset: 3px;
     }
 
     .nota {
       color: #526170;
-      line-height: 1.6;
     }
 
     .aviso {
       color: #9b2525;
-      line-height: 1.6;
+    }
+
+    .arquivo {
+      overflow-wrap: anywhere;
+    }
+
+    .resumo {
+      padding: 14px;
+      border-left: 4px solid #006b75;
+      background: #eef6f6;
+    }
+
+    details {
+      margin-top: 24px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .tabela-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 12px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #dce2e8;
+      text-align: left;
+      vertical-align: top;
     }
 
     footer {
@@ -88,29 +142,6 @@
       font-size: 13px;
     }
   </style>
-
-  <script>
-    function falhaGravador() {
-      window.gravadorFalhou = true;
-
-      document.querySelectorAll("[arduino-uploader]").forEach((botao) => {
-        botao.disabled = true;
-      });
-
-      const aviso = document.getElementById("aviso");
-
-      if (aviso) {
-        aviso.textContent =
-          "Não foi possível carregar o gravador. Verifique a conexão e atualize a página.";
-      }
-    }
-  </script>
-
-  <script
-    defer
-    src="https://github.com/dbuezas/arduino-web-uploader/releases/download/v1.0.0/main.js"
-    onerror="falhaGravador()">
-  </script>
 </head>
 
 <body>
@@ -118,7 +149,8 @@
     <h1>Central de Firmware LPA</h1>
 
     <p>
-      Instale o firmware dos projetos didáticos diretamente pelo navegador.
+      Grave o firmware dos projetos didáticos diretamente
+      pelo navegador.
     </p>
 
     <p class="nota">
@@ -128,99 +160,29 @@
     </p>
 
     <p class="nota">
-      Selecione o bootloader correspondente à sua placa.
-      Se não souber qual possui, tente primeiro Antigo.
-      Caso a gravação falhe por falta de comunicação, tente Atual.
-      Essa seleção não altera o bootloader instalado.
+      Identifique a revisão do seu hardware antes de escolher
+      o firmware. No padrão LPA, <strong>V</strong> indica a versão
+      do firmware e <strong>R</strong> indica a revisão do hardware.
     </p>
 
-    <p id="aviso" class="aviso" role="status"></p>
+    <p class="nota">
+      Selecione também o bootloader do Arduino Nano.
+      Essa escolha não altera o bootloader instalado.
+      Se não souber qual possui, tente Antigo e, caso haja
+      falha de comunicação, tente Atual.
+    </p>
 
-    <!-- Projeto Genius -->
-    <section class="projeto">
-      <h2>Genius</h2>
+    <p id="aviso" class="aviso" role="status">
+      Carregando o gravador…
+    </p>
 
-      <p><strong>Firmware:</strong> V01</p>
-      <p><strong>Placa:</strong> Arduino Nano — ATmega328P</p>
-
-      <p>
-        <label for="bootloader-genius">
-          <strong>Bootloader:</strong>
-        </label>
-
-        <select id="bootloader-genius" data-botao="gravar">
-          <option value="nanoOldBootloader" selected>
-            Antigo (Old Bootloader)
-          </option>
-          <option value="nano">
-            Atual
-          </option>
-        </select>
+    <noscript>
+      <p class="aviso">
+        Ative o JavaScript para utilizar a Central de Firmware.
       </p>
+    </noscript>
 
-      <ol class="nota">
-        <li>Conecte a placa do Genius ao computador por USB.</li>
-        <li>Confira a seleção do bootloader.</li>
-        <li>Clique em “Gravar Genius” e selecione a porta da placa.</li>
-        <li>Mantenha o cabo conectado até a operação terminar.</li>
-      </ol>
-
-      <p>A gravação substituirá o programa atual da placa.</p>
-
-      <button
-        id="gravar"
-        type="button"
-        arduino-uploader
-        hex-href="./GENIUS_V01.ino.hex"
-        board="nanoOldBootloader"
-        verify>
-        Gravar Genius
-        <span class="upload-progress" aria-live="polite"></span>
-      </button>
-    </section>
-
-    <!-- Projeto Piano -->
-    <section class="projeto">
-      <h2>Piano</h2>
-
-      <p><strong>Firmware:</strong> V01</p>
-      <p><strong>Placa:</strong> Arduino Nano — ATmega328P</p>
-
-      <p>
-        <label for="bootloader-piano">
-          <strong>Bootloader:</strong>
-        </label>
-
-        <select id="bootloader-piano" data-botao="gravar-piano">
-          <option value="nanoOldBootloader" selected>
-            Antigo (Old Bootloader)
-          </option>
-          <option value="nano">
-            Atual
-          </option>
-        </select>
-      </p>
-
-      <ol class="nota">
-        <li>Conecte a placa do Piano ao computador por USB.</li>
-        <li>Confira a seleção do bootloader.</li>
-        <li>Clique em “Gravar Piano” e selecione a porta da placa.</li>
-        <li>Mantenha o cabo conectado até a operação terminar.</li>
-      </ol>
-
-      <p>A gravação substituirá o programa atual da placa.</p>
-
-      <button
-        id="gravar-piano"
-        type="button"
-        arduino-uploader
-        hex-href="./KEYBOARD_V01_R02.ino.hex"
-        board="nanoOldBootloader"
-        verify>
-        Gravar Piano
-        <span class="upload-progress" aria-live="polite"></span>
-      </button>
-    </section>
+    <div id="projetos"></div>
 
     <footer class="nota">
       <a href="https://github.com/armgomes/LPA">
@@ -235,42 +197,364 @@
   </main>
 
   <script>
-    const seletores = document.querySelectorAll("select[data-botao]");
-    const botoes = document.querySelectorAll("[arduino-uploader]");
+    /*
+     * CATÁLOGO DE FIRMWARES
+     *
+     * V = versão do firmware.
+     * R = revisão do hardware compatível.
+     *
+     * Cadastre somente arquivos já enviados à pasta docs.
+     * Mantenha a versão mais recente em primeiro lugar
+     * dentro de cada revisão de hardware.
+     *
+     * Não substitua o conteúdo de uma versão publicada.
+     * Para uma atualização, crie outra versão e outro arquivo.
+     */
+
+    const projetos = [
+      {
+        id: "genius",
+        nome: "Genius",
+        placa: "Arduino Nano — ATmega328P",
+
+        hardwares: [
+          {
+            revisao: "R01",
+
+            firmwares: [
+              {
+                versao: "V01",
+                arquivo: "GENIUS_V01_R01.hex",
+                descricao: "Firmware de referência para o hardware R01."
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: "piano",
+        nome: "Piano",
+        placa: "Arduino Nano — ATmega328P",
+
+        hardwares: [
+          {
+            revisao: "R02",
+
+            firmwares: [
+              {
+                versao: "V01",
+                arquivo: "KEYBOARD_V01_R02.hex",
+                descricao: "Piano e Caixa de Música para o hardware R02."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let gravadorPronto = false;
+    let gravadorFalhou = false;
+
+    const container = document.getElementById("projetos");
     const aviso = document.getElementById("aviso");
 
-    seletores.forEach((seletor) => {
-      const botao = document.getElementById(seletor.dataset.botao);
-
-      // Mantém o bootloader antigo como padrão ao abrir a página.
-      seletor.value = "nanoOldBootloader";
-      botao.setAttribute("board", seletor.value);
-
-      seletor.addEventListener("change", () => {
-        botao.setAttribute("board", seletor.value);
-        botao.querySelector(".upload-progress").textContent = "";
-      });
-
-      // Atualiza a configuração antes do evento do gravador.
-      botao.addEventListener("click", () => {
-        botao.setAttribute("board", seletor.value);
-      }, { capture: true });
-    });
-
-    if (!("serial" in navigator)) {
-      botoes.forEach((botao) => {
-        botao.disabled = true;
-      });
-
-      seletores.forEach((seletor) => {
-        seletor.disabled = true;
-      });
-
-      aviso.textContent =
-        "Este navegador não oferece acesso serial. Abra a página no Chrome no computador.";
-    } else if (window.gravadorFalhou) {
-      falhaGravador();
+    function criarOpcao(valor, texto) {
+      const opcao = document.createElement("option");
+      opcao.value = valor;
+      opcao.textContent = texto;
+      return opcao;
     }
+
+    function atualizarDisponibilidade() {
+      const suportaSerial = "serial" in navigator;
+
+      document.querySelectorAll("[arduino-uploader]")
+        .forEach((botao) => {
+          botao.disabled =
+            !suportaSerial ||
+            !gravadorPronto ||
+            gravadorFalhou ||
+            !botao.getAttribute("hex-href");
+        });
+
+      document.querySelectorAll(".campos select")
+        .forEach((seletor) => {
+          seletor.disabled = !suportaSerial;
+        });
+
+      if (!suportaSerial) {
+        aviso.textContent =
+          "Este navegador não oferece acesso serial. " +
+          "Abra a página no Chrome no computador.";
+      } else if (gravadorFalhou) {
+        aviso.textContent =
+          "Não foi possível carregar o gravador. " +
+          "Verifique a conexão e atualize a página.";
+      } else if (!gravadorPronto) {
+        aviso.textContent = "Carregando o gravador…";
+      } else {
+        aviso.textContent = "";
+      }
+    }
+
+    function criarProjeto(projeto) {
+      const secao = document.createElement("section");
+      secao.className = "projeto";
+
+      /*
+       * Os dados abaixo são definidos no catálogo desta página,
+       * sem conteúdo recebido de fontes externas.
+       */
+      secao.innerHTML = `
+        <h2>${projeto.nome}</h2>
+
+        <p><strong>Placa:</strong> ${projeto.placa}</p>
+
+        <div class="campos">
+          <div>
+            <label for="hardware-${projeto.id}">
+              Revisão do hardware
+            </label>
+            <select id="hardware-${projeto.id}"></select>
+          </div>
+
+          <div>
+            <label for="firmware-${projeto.id}">
+              Versão do firmware
+            </label>
+            <select id="firmware-${projeto.id}"></select>
+          </div>
+
+          <div>
+            <label for="bootloader-${projeto.id}">
+              Bootloader
+            </label>
+            <select id="bootloader-${projeto.id}">
+              <option value="nanoOldBootloader" selected>
+                Antigo (Old Bootloader)
+              </option>
+              <option value="nano">
+                Atual
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="resumo" aria-live="polite">
+          <strong>Selecionado:</strong>
+          <span class="selecao"></span>
+
+          <p class="descricao"></p>
+
+          <p class="arquivo">
+            <strong>Arquivo:</strong>
+            <span class="nome-arquivo"></span>
+          </p>
+        </div>
+
+        <ol class="nota">
+          <li>Confira a revisão indicada na sua placa.</li>
+          <li>Escolha um firmware compatível e o bootloader.</li>
+          <li>Conecte a placa ao computador por USB.</li>
+          <li>Clique em “Gravar ${projeto.nome}” e selecione a porta.</li>
+          <li>Mantenha o cabo conectado até a conclusão.</li>
+        </ol>
+
+        <p>
+          A gravação substituirá o programa atual da placa.
+          Não altere as seleções durante a operação.
+        </p>
+
+        <button
+          id="gravar-${projeto.id}"
+          type="button"
+          arduino-uploader
+          board="nanoOldBootloader"
+          verify
+          disabled>
+          Gravar ${projeto.nome}
+          <span class="upload-progress" aria-live="polite"></span>
+        </button>
+
+        <details>
+          <summary>Versões disponíveis</summary>
+
+          <div class="tabela-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hardware</th>
+                  <th>Firmware</th>
+                  <th>Descrição</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      `;
+
+      container.appendChild(secao);
+
+      const hardware = secao.querySelector(
+        `#hardware-${projeto.id}`
+      );
+
+      const firmware = secao.querySelector(
+        `#firmware-${projeto.id}`
+      );
+
+      const bootloader = secao.querySelector(
+        `#bootloader-${projeto.id}`
+      );
+
+      const botao = secao.querySelector("[arduino-uploader]");
+      const progresso = secao.querySelector(".upload-progress");
+      const tabela = secao.querySelector("tbody");
+
+      projeto.hardwares.forEach((item) => {
+        hardware.appendChild(
+          criarOpcao(item.revisao, item.revisao)
+        );
+
+        item.firmwares.forEach((versao, indice) => {
+          const linha = document.createElement("tr");
+
+          [
+            item.revisao,
+            versao.versao +
+              (indice === 0 ? " — Mais recente" : ""),
+            versao.descricao
+          ].forEach((texto) => {
+            const celula = document.createElement("td");
+            celula.textContent = texto;
+            linha.appendChild(celula);
+          });
+
+          tabela.appendChild(linha);
+        });
+      });
+
+      // A primeira revisão cadastrada será exibida inicialmente.
+      hardware.selectedIndex = 0;
+      bootloader.value = "nanoOldBootloader";
+
+      function obterHardware() {
+        return projeto.hardwares.find(
+          (item) => item.revisao === hardware.value
+        );
+      }
+
+      function atualizarSelecao(limparProgresso = true) {
+        const hardwareSelecionado = obterHardware();
+
+        const versao = hardwareSelecionado?.firmwares.find(
+          (item) => item.arquivo === firmware.value
+        );
+
+        botao.setAttribute("board", bootloader.value);
+
+        if (!versao) {
+          botao.removeAttribute("hex-href");
+          secao.querySelector(".selecao").textContent =
+            "Nenhum firmware disponível.";
+          secao.querySelector(".descricao").textContent = "";
+          secao.querySelector(".nome-arquivo").textContent = "";
+        } else {
+          /*
+           * Cada versão usa um endereço próprio.
+           * O arquivo deve estar na mesma pasta do index.html.
+           */
+          botao.setAttribute(
+            "hex-href",
+            "./" + versao.arquivo
+          );
+
+          secao.querySelector(".selecao").textContent =
+            `${projeto.nome} ${versao.versao} ` +
+            `${hardwareSelecionado.revisao}`;
+
+          secao.querySelector(".descricao").textContent =
+            versao.descricao;
+
+          secao.querySelector(".nome-arquivo").textContent =
+            versao.arquivo;
+        }
+
+        if (limparProgresso) {
+          progresso.textContent = "";
+        }
+
+        atualizarDisponibilidade();
+      }
+
+      function atualizarListaFirmware() {
+        firmware.replaceChildren();
+
+        const hardwareSelecionado = obterHardware();
+
+        hardwareSelecionado?.firmwares.forEach((item, indice) => {
+          const texto = item.versao +
+            (indice === 0 ? " — Mais recente" : " — Anterior");
+
+          firmware.appendChild(
+            criarOpcao(item.arquivo, texto)
+          );
+        });
+
+        // Seleciona a versão mais recente do hardware escolhido.
+        firmware.selectedIndex = 0;
+        atualizarSelecao();
+      }
+
+      hardware.addEventListener(
+        "change",
+        atualizarListaFirmware
+      );
+
+      firmware.addEventListener("change", () => {
+        atualizarSelecao();
+      });
+
+      bootloader.addEventListener("change", () => {
+        atualizarSelecao();
+      });
+
+      /*
+       * Atualiza os atributos antes de o gravador processar
+       * o clique. Não acrescenta outra rotina de gravação.
+       */
+      botao.addEventListener("click", () => {
+        atualizarSelecao(false);
+      }, { capture: true });
+
+      atualizarListaFirmware();
+    }
+
+    projetos.forEach(criarProjeto);
+    atualizarDisponibilidade();
+
+    function carregouGravador() {
+      gravadorPronto = true;
+      atualizarDisponibilidade();
+    }
+
+    function falhouGravador() {
+      gravadorFalhou = true;
+      atualizarDisponibilidade();
+    }
+  </script>
+
+  <!--
+    O gravador é carregado depois da criação dos botões.
+    Ele associa seus eventos durante DOMContentLoaded.
+  -->
+  <script
+    defer
+    src="https://github.com/dbuezas/arduino-web-uploader/releases/download/v1.0.0/main.js"
+    onload="carregouGravador()"
+    onerror="falhouGravador()">
   </script>
 </body>
 </html>
