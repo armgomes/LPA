@@ -6,14 +6,6 @@ Os materiais são disponibilizados para estudo, reprodução e adaptação em at
 
 ## Projetos
 
-## Gravação de firmware
-
-Grave o firmware dos projetos diretamente pelo navegador, sem instalar a IDE do Arduino.
-
-**[Acessar a Central de Firmware LPA](https://armgomes.github.io/LPA/)**
-
-Utilize o Google Chrome no computador e conecte a placa por um cabo USB de dados.
-
 ### Projeto completo de referência da apostila
 
 - [⬇ USBUART R01 (.zip)](https://github.com/armgomes/LPA/blob/main/USBUART%20R01/USBUART%20R01.zip?raw=1)
@@ -31,6 +23,14 @@ Utilize o Google Chrome no computador e conecte a placa por um cabo USB de dados
 2. Extraia os arquivos, preservando a estrutura de pastas.
 3. Consulte a documentação do projeto.
 4. Utilize o KiCad 9 ou superior para estudar o projeto de referência ou desenvolver o esquemático e a PCB.
+
+## Gravação de firmware
+
+Grave o firmware dos projetos diretamente pelo navegador, sem instalar a IDE do Arduino.
+
+**[Acessar a Central de Firmware LPA](https://armgomes.github.io/LPA/)**
+
+Utilize o Google Chrome no computador e conecte a placa por um cabo USB de dados.
 
 ## Autoria e direitos
 
