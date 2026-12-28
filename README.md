@@ -41,3 +41,11 @@ Para os projetos de titularidade institucional, consulte o aviso institucional e
 Consulte [LICENSE.md](LICENSE.md).
 
 Bibliotecas, modelos 3D e demais materiais de terceiros permanecem sujeitos às respectivas licenças.
+
+## Contato
+
+Prof. Arnaldo de Matos Gomes
+
+Para dúvidas ou sugestões sobre os projetos:
+
+**E-mail:** [arnaldo@cefetmg.br](mailto:arnaldo@cefetmg.br)
