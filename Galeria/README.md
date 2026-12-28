@@ -7,7 +7,7 @@ Laboratório de Práticas Aplicadas.
 
 ### Perspectiva 3D
 
-![Perspectiva 3D do Genius](GENIUS_V01_R01.png)
+![Perspectiva 3D do Genius](GENIUS%20V01%20R01.jpg)
 
 ### Montagem
 
@@ -17,7 +17,7 @@ Laboratório de Práticas Aplicadas.
 
 ### Perspectiva 3D
 
-![Perspectiva 3D do Genius](GRADADOR_R01.png)
+![Perspectiva 3D do Genius](GRADADOR%20R01.jpg)
 
 ### Montagem
 
@@ -27,7 +27,7 @@ Laboratório de Práticas Aplicadas.
 
 ### Perspectiva 3D
 
-![Perspectiva 3D do Piano](KEYBOARD_V01_R02.png)
+![Perspectiva 3D do Piano](KEYBOARD%20V01%20R02.jpg)
 
 ### Montagem
 
@@ -37,7 +37,7 @@ Laboratório de Práticas Aplicadas.
 
 ### Perspectiva 3D
 
-![Perspectiva 3D do Piano](KEYBOARD_R01.png)
+![Perspectiva 3D do Piano](KEYBOARD%20R01.jpg)
 
 ### Montagem
 
