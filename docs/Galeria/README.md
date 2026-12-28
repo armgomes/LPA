@@ -21,7 +21,7 @@ Laboratório de Práticas Aplicadas.
 
 ### Montagem
 
-![Montagem do Genius](GRADADOR_R01_Montagem.jpg)
+![Montagem do Genius](GRADADOR%20R01%20Montagem.jpg)
 
 ## Piano — V01 R02
 
@@ -31,7 +31,7 @@ Laboratório de Práticas Aplicadas.
 
 ### Montagem
 
-![Montagem do Piano](KEYBOARD_V01_R02_Montagem.jpg)
+![Montagem do Piano](KEYBOARD%20V01%20R02%20Montagem.jpg)
 
 ## Piano — R01
 
@@ -41,5 +41,5 @@ Laboratório de Práticas Aplicadas.
 
 ### Montagem
 
-![Montagem do Piano](KEYBOARD_R01_Montagem.jpg)
+![Montagem do Piano](KEYBOARD%20R01%20Montagem.jpg)
 
