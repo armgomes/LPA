@@ -11,6 +11,7 @@ Disponibilizar os arquivos de partida do projeto GENIUS para desenvolvimento pel
 - `03 - Documentation`
 - `04 - Fabrication`
 - `05 - Libraries`
+- `06 - Firmware`
 
 ## Download
 
