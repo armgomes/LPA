@@ -32,6 +32,12 @@ Grave o firmware dos projetos diretamente pelo navegador, sem instalar a IDE do 
 
 Utilize o Google Chrome no computador e conecte a placa por um cabo USB de dados.
 
+## Galeria
+
+Visualizações 3D e fotos das montagens dos projetos.
+
+**[Acessar a galeria dos projetos](docs/Galeria/README.md)**
+
 ## Autoria e direitos
 
 Os textos originais de minha autoria neste repositório são disponibilizados sob a licença CC BY-NC-SA 4.0.
