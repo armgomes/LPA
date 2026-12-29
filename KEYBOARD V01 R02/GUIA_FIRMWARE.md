@@ -251,7 +251,6 @@ Escolha nomes claros e comente as decisões que ajudem outra pessoa a compreende
 
 Depois de concluir a versão básica, escolha uma melhoria:
 
-- Permitir interromper uma música com SEL.
 - Substituir esperas bloqueantes por controle de tempo com `millis()`.
 - Evitar que uma música reinicie se a tecla continuar pressionada ao final.
 - Implementar ajuste de andamento.
