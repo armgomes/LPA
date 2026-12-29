@@ -57,6 +57,6 @@ Para dúvidas ou sugestões sobre os projetos:
 **E-mail:** [arnaldo@cefetmg.br](mailto:arnaldo@cefetmg.br)
 
 ## Reflexão sobre a aprendizagem
-“O verdadeiro aprendizado não está apenas na capacidade de obter uma solução, mas na capacidade de compreender, avaliar e transformar essa solução.”
+>“O verdadeiro aprendizado não está apenas na capacidade de obter uma solução, mas na capacidade de compreender, avaliar e transformar essa solução.”
 
 — ChatGPT (OpenAI), em diálogo com o Prof. Arnaldo de Matos Gomes, dezembro de 2026.
