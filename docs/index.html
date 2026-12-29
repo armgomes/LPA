@@ -305,6 +305,22 @@
       }
     }
 
+    // Verifica a disponibilidade sem reutilizar o cache do navegador.
+    async function firmwareDisponivel(item) {
+      try {
+        const url = new URL(item.arquivo, document.baseURI);
+        url.searchParams.set("t", Date.now());
+        const resposta = await fetch(url, {
+          method: "HEAD",
+          cache: "no-store"
+        });
+        return resposta.ok;
+      } catch (erro) {
+        console.warn("Não foi possível verificar:", item.arquivo, erro);
+        return false;
+      }
+    }
+
     function criarProjeto(projeto) {
       const secao = document.createElement("section");
       secao.className = "projeto";
@@ -408,28 +424,41 @@
       const progresso = secao.querySelector(".upload-progress");
       const tabela = secao.querySelector("tbody");
 
-      projeto.firmwares.forEach((item, indice) => {
-        const opcao = document.createElement("option");
-        opcao.value = String(indice);
-        opcao.textContent = item.arquivo;
-        firmware.appendChild(opcao);
+      // Mantém os botões no DOM antes da inicialização do gravador.
+      // Preenche o catálogo somente após verificar os arquivos.
+      async function carregarFirmwares() {
+        const resultados = await Promise.all(
+          projeto.firmwares.map(firmwareDisponivel)
+        );
+        projeto.firmwares = projeto.firmwares.filter(
+          (item, indice) => resultados[indice]
+        );
 
-        const linha = document.createElement("tr");
+        projeto.firmwares.forEach((item, indice) => {
+          const opcao = document.createElement("option");
+          opcao.value = String(indice);
+          opcao.textContent = item.arquivo;
+          firmware.appendChild(opcao);
 
-        [
-          item.arquivo,
-          item.hardware,
-          item.descricao
-        ].forEach((texto) => {
-          const celula = document.createElement("td");
-          celula.textContent = texto;
-          linha.appendChild(celula);
+          const linha = document.createElement("tr");
+
+          [
+            item.arquivo,
+            item.hardware,
+            item.descricao
+          ].forEach((texto) => {
+            const celula = document.createElement("td");
+            celula.textContent = texto;
+            linha.appendChild(celula);
+          });
+
+          tabela.appendChild(linha);
         });
 
-        tabela.appendChild(linha);
-      });
+        firmware.selectedIndex = projeto.firmwares.length ? 0 : -1;
+        atualizarSelecao();
+      }
 
-      firmware.selectedIndex = 0;
       bootloader.value = "nanoOldBootloader";
 
       function atualizarSelecao(limparProgresso = true) {
@@ -442,10 +471,10 @@
         botao.setAttribute("board", bootloader.value);
 
         if (item) {
-          botao.setAttribute(
-            "hex-href",
-            "./" + item.arquivo
-          );
+          // Gera uma URL nova a cada atualização, inclusive no clique.
+          const url = new URL(item.arquivo, document.baseURI);
+          url.searchParams.set("t", Date.now());
+          botao.setAttribute("hex-href", url.href);
 
           secao.querySelector(".versao").textContent =
             item.versao;
@@ -459,7 +488,7 @@
           botao.removeAttribute("hex-href");
 
           secao.querySelector(".versao").textContent =
-            "Nenhum firmware disponível.";
+            "Nenhum firmware disponível ou verificável.";
 
           secao.querySelector(".hardware").textContent = "";
           secao.querySelector(".descricao").textContent = "";
@@ -489,6 +518,8 @@
       }, { capture: true });
 
       atualizarSelecao();
+      secao.querySelector(".versao").textContent = "Verificando firmwares…";
+      carregarFirmwares();
     }
 
     projetos.forEach(criarProjeto);
